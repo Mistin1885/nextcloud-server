@@ -62,7 +62,32 @@ Several apps that are included by default in regular releases such as [First run
 
 Otherwise, git checkouts can be handled the same as release archives, by using the `stable*` branches. Note they should never be used on production systems.
 
-#### Testing your code
+#### Standalone Docker Compose checkout test (non-production only)
+
+The repository-managed [`compose.test.yaml`](compose.test.yaml) builds this checkout
+with PHP/Apache and PostgreSQL, without the IDE containers or a host source mount.
+It publishes only `127.0.0.1:18880` by default and keeps the database internal.
+Do not use it for production or expose it through a public proxy.
+
+See [the test setup instructions](deploy/test/README.md) for the complete environment
+variable table, `3rdparty` initialization, password generation, persistence under
+one directory such as `/data/nextcloud`, build/start commands, first-run installation,
+and browser/persistence verification. Credentials and runtime data stay out of Git
+and the Docker build context.
+
+Daemon-free acceptance checks (Docker Compose and Python 3 required):
+
+```sh
+python3 deploy/test/check_compose.py
+python3 -m unittest discover -s deploy/test -p 'test_*.py' -v
+```
+
+These checks render the example environment with temporary generated passwords and
+reject Docker socket mounts, privileged containers, host/service networking,
+checkout mounts, public web bindings and published database ports. They do not
+replace the image build and first-run verification described in the setup guide.
+
+#### Application tests
 
 We use multiple test frameworks for specific areas of the code:
 - PHPUnit for PHP unit tests

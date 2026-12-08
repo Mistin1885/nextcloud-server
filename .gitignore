@@ -183,3 +183,10 @@ core/js/mimetypelist.js
 /cypress
 
 /.direnv
+
+# Local Compose test credentials and persistent state
+/.env
+/.env.*
+!/.env.example
+/.nextcloud-test/
+/custom_apps/

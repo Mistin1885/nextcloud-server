@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 Nextcloud contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+.git
+**/.git
+.env
+.env.*
+**/.env
+**/.env.*
+.nextcloud-test
+data
+data-autotest
+custom_apps
+config/config.php
+config/*.config.php
+config/autoconfig.php
+config/mimetype*.json
+config/mount.php
+**/node_modules
+**/__pycache__
+vendor-bin/**/vendor
+tests/acceptance/vendor
+coverage
+playwright-report
+test-results
+.idea
+.vscode
+.devcontainer
+.github
+# Keep 3rdparty, .htaccess, build sources, lockfiles and internal symlinks.
